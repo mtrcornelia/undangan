@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Undangan Online – SweetMoment</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --pink:#f7c9d9;
+      --blue:#c7e7ff;
+      --green:#d4f0e2;
+      --lavender:#e6d7ff;
+      --text:#444;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif;color:var(--text)}
+    html{scroll-behavior:smooth}
+    section{padding:80px 10%;min-height:80vh}
+    h2{font-size:2.2rem;margin-bottom:30px;text-align:center}
+    p{line-height:1.6}
+
+    /* NAVBAR */
+    nav{
+      position:fixed;top:0;left:0;width:100%;
+      background:#fff8;backdrop-filter:blur(10px);
+      display:flex;align-items:center;justify-content:space-between;
+      padding:15px 10%;z-index:999;
+    }
+    nav .logo{font-weight:600;font-size:1.3rem;color:var(--pink)}
+    nav ul{list-style:none;display:flex;gap:25px}
+    nav a{text-decoration:none;font-size:.9rem;color:var(--text)}
+
+    /* HERO SECTION */
+    #hero{background:linear-gradient(135deg,var(--pink),var(--lavender));display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+    #hero h1{font-size:2.8rem;font-weight:600;margin-bottom:15px}
+    #hero p{max-width:600px;margin-bottom:30px}
+    .btn{
+      padding:12px 26px;border:none;border-radius:30px;
+      font-weight:600;cursor:pointer;transition:.3s;
+    }
+    .btn-primary{background:#fff;color:var(--pink);box-shadow:0 4px 14px rgba(0,0,0,.1)}
+    .btn-primary:hover{background:var(--pink);color:#fff}
+
+    /* KEUNGGULAN */
+    #keunggulan{background:var(--green)}
+    .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px}
+    .card{background:#fff;padding:25px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.08);text-align:center}
+    .card img{width:60px;margin-bottom:15px}
+
+    /* TEMA */
+    #tema{background:var(--blue)}
+    .tema-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px}
+    .tema-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+    .tema-card img{width:100%;height:180px;object-fit:cover}
+    .tema-card .info{padding:15px}
+    .tema-card h4{margin-bottom:5px;font-size:1.1rem}
+    .tema-card .price{font-weight:600;color:var(--pink);margin-bottom:10px}
+    .tema-card .btn-group{display:flex;gap:10px}
+    .btn-sm{padding:8px 18px;font-size:.8rem}
+    .btn-outline{background:transparent;border:2px solid var(--pink);color:var(--pink)}
+    .btn-outline:hover{background:var(--pink);color:#fff}
+
+    /* TESTIMONI */
+    #testimoni{background:var(--lavender)}
+    .swiper{max-width:800px;margin:auto}
+    .testi-item{background:#fff;border-radius:12px;padding:25px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+    .testi-item img{width:70px;height:70px;border-radius:50%;object-fit:cover;margin-bottom:15px}
+    .testi-item p{margin-bottom:10px;font-style:italic}
+
+    /* FOOTER */
+    footer{background:#f5f5f5;padding:40px 10%;text-align:center;font-size:.9rem}
+    footer .social{margin:20px 0}
+    footer .social a{margin:0 10px;font-size:1.2rem}
+    footer .social img{width:22px}
+
+    /* MODAL PREVIEW */
+    .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;justify-content:center;align-items:center}
+    .modal-content{background:#fff;border-radius:12px;max-width:900px;width:90%;max-height:90vh;overflow:auto;padding:20px}
+    .modal-content iframe{width:100%;height:600px;border:none}
+    .close-btn{position:absolute;top:15px;right:20px;font-size:1.5rem;cursor:pointer}
+
+    /* RESPONSIVE */
+    @media(max-width:600px){
+      section{padding:60px 5%}
+      nav{padding:15px 5%}
+      #hero h1{font-size:2.2rem}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">SweetMoment</div>
+  <ul>
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#keunggulan">Keunggulan</a></li>
+    <li><a href="#tema">Tema</a></li>
+    <li><a href="#testimoni">Testimoni</a></li>
+    <li><a href="#footer">Kontak</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <h1>Buat Undangan Digital-mu Sendiri</h1>
+  <p>Undangan pernikahan, khitan, ulang tahun, dan acara spesial lainnya kini lebih praktis, hemat, serta ramah lingkungan.</p>
+  <button class="btn btn-primary" onclick="scrollToSection('tema')">Lihat Tema</button>
+</section>
+
+<!-- KEUNGGULAN -->
+<section id="keunggulan">
+  <h2>Keunggulan Layanan Kami</h2>
+  <div class="grid-3">
+    <div class="card">
+      <img src="https://i.imgur.com/D8BxPVL.png" alt="icon">
+      <h4>Praktis & Cepat</h4>
+      <p>Buat undangan hanya dalam hitungan menit, langsung siap kirim ke tamu.</p>
+    </div>
+    <div class="card">
+      <img src="https://i.imgur.com/0lGdCjA.png" alt="icon">
+      <h4>Custom Nama Tamu</h4>
+      <p>Otomatis menyapa tamu satu per satu tanpa repot salin tempel.</p>
+    </div>
+    <div class="card">
+      <img src="https://i.imgur.com/0rJcnTz.png" alt="icon">
+      <h4>Tanpa Batas Tamu</h4>
+      <p>Kirim undangan ke ribuan tamu tanpa biaya tambahan.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TEMA -->
+<section id="tema">
+  <h2>Pilih Tema Favoritmu</h2>
+  <div class="tema-grid">
+    <!-- Tema 1 -->
+    <div class="tema-card">
+      <img src="https://i.imgur.com/8zJz3Ro.jpg" alt="Pastel Floral">
+      <div class="info">
+        <h4>Pastel Floral</h4>
+        <div class="price">Rp 75.000</div>
+        <div class="btn-group">
+          <button class="btn btn-outline btn-sm" onclick="openPreview('pastel-floral')">Preview</button>
+          <button class="btn btn-primary btn-sm" onclick="openForm('pastel-floral')">Buat</button>
+        </div>
+      </div>
+    </div>
+    <!-- Tema 2 -->
+    <div class="tema-card">
+      <img src="https://i.imgur.com/NXzTjYc.jpg" alt="Soft Greenery">
+      <div class="info">
+        <h4>Soft Greenery</h4>
+        <div class="price">Rp 75.000</div>
+        <div class="btn-group">
+          <button class="btn btn-outline btn-sm" onclick="openPreview('soft-greenery')">Preview</button>
+          <button class="btn btn-primary btn-sm" onclick="openForm('soft-greenery')">Buat</button>
+        </div>
+      </div>
+    </div>
+    <!-- Tema 3 -->
+    <div class="tema-card">
+      <img src="https://i.imgur.com/SKxX5rW.jpg" alt="Creamy Minimalist">
+      <div class="info">
+        <h4>Creamy Minimalist</h4>
+        <div class="price">Rp 85.000</div>
+        <div class="btn-group">
+          <button class="btn btn-outline btn-sm" onclick="openPreview('creamy-minimalist')">Preview</button>
+          <button class="btn btn-primary btn-sm" onclick="openForm('creamy-minimalist')">Buat</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONI -->
+<section id="testimoni">
+  <h2>Apa Kata Mereka?</h2>
+  <div class="swiper">
+    <div class="testi-item">
+      <img src="https://i.imgur.com/NLxFA6n.jpg" alt="user">
+      <p>“Prosesnya mudah banget, tamu pada bilang undangannya lucu dan elegan. Sukses terus!”</p>
+      <strong>– Rina & Doni</strong>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <strong>SweetMoment Undangan Online</strong>
+  <p>Jl. Bunga No. 7, Jakarta – 0812 3456 7890</p>
+  <div class="social">
+    <a href="#"><img src="https://i.imgur.com/2lJS5pK.png" alt="ig"></a>
+    <a href="#"><img src="https://i.imgur.com/4Fz6iYk.png" alt="wa"></a>
+  </div>
+  <p>&copy; 2025 SweetMoment. All rights reserved.</p>
+</footer>
+
+<!-- MODAL PREVIEW -->
+<div id="modalPreview" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    <iframe id="previewFrame" src=""></iframe>
+  </div>
+</div>
+
+<script>
+  // scroll helper
+  function scrollToSection(id){
+    document.getElementById(id).scrollIntoView({behavior:'smooth'});
+  }
+
+  // preview modal
+  function openPreview(theme){
+    const urls={
+      'pastel-floral':'https://preview.sweetmoment.com/pastel-floral',
+      'soft-greenery':'https://preview.sweetmoment.com/soft-greenery',
+      'creamy-minimalist':'https://preview.sweetmoment.com/creamy-minimalist'
+    };
+    document.getElementById('previewFrame').src=urls[theme]||'about:blank';
+    document.getElementById('modalPreview').style.display='flex';
+  }
+  function closeModal(){
+    document.getElementById('modalPreview').style.display='none';
+    document.getElementById('previewFrame').src='';
+  }
+
+  // buat → form
+  function openForm(theme){
+    window.location.href='https://order.sweetmoment.com/form?tema='+encodeURIComponent(theme);
+  }
+</script>
+
+</body>
+</html>

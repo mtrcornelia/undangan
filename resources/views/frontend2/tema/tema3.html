@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undangan Pernikahan</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body, html {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .video-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+/* Tambahkan ini untuk ukuran layar kecil (mobile) */
+@media (max-width: 768px) {
+  .video-background {
+    object-fit: cover;
+    min-height: 100vh;
+    min-width: 100vw;
+  }
+}
+
+
+    .overlay {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: rgba(64, 0, 0, 0.6); /* Maroon overlay */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .overlay h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .overlay h2 {
+      font-size: 1.5rem;
+      margin-bottom: 30px;
+    }
+
+    .photo {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid white;
+      margin-bottom: 20px;
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .button {
+      padding: 12px 24px;
+      background-color: #800000; /* Maroon */
+      border: none;
+      color: white;
+      font-size: 1rem;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .button:hover {
+      background-color: #a52a2a;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Video background -->
+  <video class="video-background" autoplay muted loop>
+    <source src="/frontend/images/tema3/bg1.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+
+  <!-- Overlay Content -->
+  <div class="overlay">
+    <div class="photo">
+      <img src="foto-mempelai.jpg" alt="Foto Mempelai" />
+    </div>
+    <h1>Anna & Budi</h1>
+    <h2>Undangan Pernikahan</h2>
+    <button class="button" onclick="bukaUndangan()">Buka Undangan</button>
+  </div>
+
+  <script>
+    function bukaUndangan() {
+      window.location.href = "isi-undangan.html"; // ganti dengan link isi undangan
+    }
+  </script>
+
+</body>
+</html>

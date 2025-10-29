@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Digital Slideshow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+        
+        .dancing-script { font-family: 'Dancing Script', cursive; }
+        .poppins { font-family: 'Poppins', sans-serif; }
+        
+        .slide {
+            opacity: 0;
+            transform: translateY(100%);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .slide.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .slide.prev {
+            transform: translateY(-100%);
+        }
+        
+        .fade-in {
+            animation: fadeIn 1.2s ease-in-out;
+        }
+        
+        .slide-up {
+            animation: slideUp 0.8s ease-out;
+        }
+        
+        .zoom-in {
+            animation: zoomIn 0.8s ease-out;
+        }
+        
+        .bounce-in {
+            animation: bounceIn 1s ease-out;
+        }
+        
+        .rotate-in {
+            animation: rotateIn 0.8s ease-out;
+        }
+        
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+        
+        .swing {
+            animation: swing 2s ease-in-out infinite;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes zoomIn {
+            from { transform: scale(0.3); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        @keyframes rotateIn {
+            from { transform: rotate(-200deg) scale(0); opacity: 0; }
+            to { transform: rotate(0deg) scale(1); opacity: 1; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+            50% { box-shadow: 0 0 30px rgba(255, 215, 0, 0.8); }
+        }
+        
+        @keyframes swing {
+            0%, 100% { transform: rotate(0deg); }
+            20% { transform: rotate(15deg); }
+            40% { transform: rotate(-10deg); }
+            60% { transform: rotate(5deg); }
+            80% { transform: rotate(-5deg); }
+        }
+        
+        .bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+        
+        .overlay {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 255, 255, 0.2));
+            backdrop-filter: blur(5px);
+        }
+        
+        .card-glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .heart {
+            color: #ff6b6b;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: gold;
+            border-radius: 50%;
+            animation: sparkle 2s linear infinite;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        
+        .progress-bar {
+            height: 4px;
+            background: rgba(255, 215, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #fbbf24, #f59e0b);
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+        
+        .nav-button {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-button:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: scale(1.1);
+        }
+        
+        .slide-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            border: 2px solid rgba(255, 215, 0, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .slide-indicator.active {
+            background: #fbbf24;
+            border-color: #f59e0b;
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body class="bg-video ">
+    <!-- Fallback background gradient -->
+<!-- <div class="bg-video bg-gradient-to-br from-yellow-100 via-white to-yellow-50" style="z-index: -2;"></div> -->
+
+<!-- Background Video -->
+<video class="bg-video" autoplay muted loop playsinline>
+    <source src="/tema4/tema4.mp4" type="video/mp4">
+</video>
+
+
+<!-- Ini juga perlu dihapus, karena duplikat -->
+<div class="bg-video bg-gradient-to-br from-yellow-100 via-white to-yellow-50" style="z-index: -2;"></div>
+
+    
+    <!-- Fallback background if video doesn't load -->
+    <div class="bg-video bg-gradient-to-br from-yellow-100 via-white to-yellow-50" style="z-index: -2;"></div>
+    
+    <!-- Cover Page -->
+    <div id="coverPage" class="fixed inset-0 z-50 flex items-center justify-center overlay">
+        <div class="text-center p-8 card-glass rounded-3xl shadow-2xl max-w-md mx-4 relative">
+            <!-- Sparkle Effects -->
+            <div class="sparkle" style="top: 20%; left: 15%; animation-delay: 0s;"></div>
+            <div class="sparkle" style="top: 30%; right: 20%; animation-delay: 0.5s;"></div>
+            <div class="sparkle" style="bottom: 25%; left: 25%; animation-delay: 1s;"></div>
+            <div class="sparkle" style="bottom: 35%; right: 15%; animation-delay: 1.5s;"></div>
+            
+            <div class="float">
+                <svg class="w-16 h-16 mx-auto mb-4 text-yellow-500" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+            
+            <h1 class="dancing-script text-4xl font-bold text-yellow-600 mb-2">Undangan</h1>
+            <h2 class="dancing-script text-3xl font-semibold text-gray-700 mb-4">Pernikahan</h2>
+            
+            <div class="poppins text-gray-600 mb-6">
+                <p class="text-sm">Dengan memohon rahmat dan ridho Allah SWT</p>
+                <p class="text-sm">Kami mengundang Anda untuk hadir dalam</p>
+                <p class="text-sm font-semibold">acara pernikahan kami</p>
+            </div>
+            
+            <button 
+                onclick="startSlideshow()" 
+                class="pulse-glow bg-gradient-to-r from-yellow-400 to-yellow-600 text-white px-8 py-3 rounded-full poppins font-semibold hover:from-yellow-500 hover:to-yellow-700 transition-all duration-300 transform hover:scale-105"
+            >
+                Buka Undangan
+            </button>
+        </div>
+    </div>
+    
+    <!-- Slideshow Container -->
+    <div id="slideshowContainer" class="hidden fixed inset-0 z-40">
+        <!-- Progress Bar -->
+        <div class="progress-bar fixed top-0 left-0 w-full z-50">
+            <div id="progressFill" class="progress-fill"></div>
+        </div>
+        
+        <!-- Navigation Controls -->
+        <div class="fixed top-4 left-1/2 transform -translate-x-1/2 z-50">
+            <button onclick="prevSlide()" class="nav-button w-12 h-12 rounded-full flex items-center justify-center text-yellow-600 font-bold text-xl">
+                ▲
+            </button>
+        </div>
+        
+        <div class="fixed bottom-16 left-1/2 transform -translate-x-1/2 z-50">
+            <button onclick="nextSlide()" class="nav-button w-12 h-12 rounded-full flex items-center justify-center text-yellow-600 font-bold text-xl">
+                ▼
+            </button>
+        </div>
+        
+        <!-- Play/Pause Control -->
+        <div class="fixed top-4 left-4 z-50">
+            <button onclick="toggleAutoplay()" id="playPauseBtn" class="nav-button w-12 h-12 rounded-full flex items-center justify-center text-yellow-600 font-bold">
+                ⏸️
+            </button>
+        </div>
+        
+        <!-- Slide Indicators -->
+        <div class="fixed bottom-4 left-1/2 transform -translate-x-1/2 z-50 flex space-x-3">
+            <div class="slide-indicator active" onclick="goToSlide(0)"></div>
+            <div class="slide-indicator" onclick="goToSlide(1)"></div>
+            <div class="slide-indicator" onclick="goToSlide(2)"></div>
+            <div class="slide-indicator" onclick="goToSlide(3)"></div>
+            <div class="slide-indicator" onclick="goToSlide(4)"></div>
+        </div>
+        
+        <!-- Slides Container -->
+        <div class="relative w-full h-full overflow-hidden">
+            
+            <!-- Slide 1: Welcome -->
+            <div class="slide active overlay flex items-center justify-center">
+                <div class="text-center p-8 card-glass rounded-3xl shadow-2xl max-w-2xl mx-4 zoom-in">
+                    <div class="mb-6">
+                        <svg class="w-20 h-20 mx-auto text-yellow-500 bounce-in swing" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                    
+                    <h1 class="dancing-script text-5xl font-bold text-yellow-600 mb-4 slide-up">Sarah & Ahmad</h1>
+                    
+                    <div class="poppins text-gray-700 mb-6 fade-in">
+                        <p class="text-lg mb-2">Dengan memohon rahmat dan ridho Allah SWT</p>
+                        <p class="text-base">Kami bermaksud menyelenggarakan</p>
+                        <p class="text-base font-semibold">Walimatul Ursy</p>
+                    </div>
+                    
+                    <div class="flex justify-center items-center space-x-4 text-yellow-600 slide-up">
+                        <div class="w-16 h-0.5 bg-yellow-400"></div>
+                        <span class="heart text-2xl">♥</span>
+                        <div class="w-16 h-0.5 bg-yellow-400"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 2: Couple -->
+            <div class="slide overlay flex items-center justify-center">
+                <div class="max-w-4xl mx-auto px-4">
+                    <h2 class="dancing-script text-4xl font-bold text-center text-yellow-600 mb-12 rotate-in">Mempelai</h2>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Bride -->
+                        <div class="text-center card-glass rounded-2xl p-8 shadow-xl zoom-in">
+                            <div class="w-32 h-32 mx-auto mb-4 bg-gradient-to-br from-yellow-200 to-yellow-400 rounded-full flex items-center justify-center bounce-in">
+                                <span class="text-4xl">👰</span>
+                            </div>
+                            <h3 class="dancing-script text-3xl font-bold text-yellow-600 mb-2 slide-up">Sarah Amelia</h3>
+                            <p class="poppins text-gray-600 mb-4 fade-in">Putri dari</p>
+                            <p class="poppins text-sm text-gray-700 slide-up">Bapak Suharto & Ibu Siti Aminah</p>
+                        </div>
+                        
+                        <!-- Groom -->
+                        <div class="text-center card-glass rounded-2xl p-8 shadow-xl zoom-in">
+                            <div class="w-32 h-32 mx-auto mb-4 bg-gradient-to-br from-yellow-200 to-yellow-400 rounded-full flex items-center justify-center bounce-in">
+                                <span class="text-4xl">🤵</span>
+                            </div>
+                            <h3 class="dancing-script text-3xl font-bold text-yellow-600 mb-2 slide-up">Ahmad Rizki</h3>
+                            <p class="poppins text-gray-600 mb-4 fade-in">Putra dari</p>
+                            <p class="poppins text-sm text-gray-700 slide-up">Bapak Ahmad Yani & Ibu Fatimah</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 3: Event Details -->
+            <div class="slide overlay flex items-center justify-center">
+                <div class="max-w-4xl mx-auto px-4">
+                    <h2 class="dancing-script text-4xl font-bold text-center text-yellow-600 mb-12 rotate-in">Detail Acara</h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Akad -->
+                        <div class="zoom-in card-glass rounded-2xl p-8 shadow-xl text-center">
+                            <div class="w-16 h-16 mx-auto mb-4 bg-yellow-500 rounded-full flex items-center justify-center bounce-in">
+                                <span class="text-2xl">🕌</span>
+                            </div>
+                            <h3 class="dancing-script text-2xl font-bold text-yellow-600 mb-4 slide-up">Akad Nikah</h3>
+                            <div class="poppins text-gray-700 space-y-2 fade-in">
+                                <p class="font-semibold">Sabtu, 15 Juni 2024</p>
+                                <p>Pukul 08.00 - 10.00 WIB</p>
+                                <p class="text-sm">Masjid Al-Ikhlas</p>
+                                <p class="text-sm">Jl. Merdeka No. 123, Jakarta</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Resepsi -->
+                        <div class="zoom-in card-glass rounded-2xl p-8 shadow-xl text-center">
+                            <div class="w-16 h-16 mx-auto mb-4 bg-yellow-500 rounded-full flex items-center justify-center bounce-in">
+                                <span class="text-2xl">🎉</span>
+                            </div>
+                            <h3 class="dancing-script text-2xl font-bold text-yellow-600 mb-4 slide-up">Resepsi</h3>
+                            <div class="poppins text-gray-700 space-y-2 fade-in">
+                                <p class="font-semibold">Sabtu, 15 Juni 2024</p>
+                                <p>Pukul 11.00 - 15.00 WIB</p>
+                                <p class="text-sm">Gedung Serbaguna</p>
+                                <p class="text-sm">Jl. Kemerdekaan No. 456, Jakarta</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 4: Gallery -->
+            <div class="slide overlay flex items-center justify-center">
+                <div class="max-w-4xl mx-auto px-4">
+                    <h2 class="dancing-script text-4xl font-bold text-center text-yellow-600 mb-12 rotate-in">Galeri</h2>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                        <div class="bounce-in aspect-square bg-gradient-to-br from-yellow-200 to-yellow-400 rounded-lg flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-300">
+                            <span class="text-4xl float">📸</span>
+                        </div>
+                        <div class="zoom-in aspect-square bg-gradient-to-br from-yellow-300 to-yellow-500 rounded-lg flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-300">
+                            <span class="text-4xl swing">💕</span>
+                        </div>
+                        <div class="rotate-in aspect-square bg-gradient-to-br from-yellow-200 to-yellow-400 rounded-lg flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-300">
+                            <span class="text-4xl float">🌹</span>
+                        </div>
+                        <div class="bounce-in aspect-square bg-gradient-to-br from-yellow-300 to-yellow-500 rounded-lg flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-300">
+                            <span class="text-4xl swing">💍</span>
+                        </div>
+                        <div class="zoom-in aspect-square bg-gradient-to-br from-yellow-200 to-yellow-400 rounded-lg flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-300">
+                            <span class="text-4xl float">🎊</span>
+                        </div>
+                        <div class="rotate-in aspect-square bg-gradient-to-br from-yellow-300 to-yellow-500 rounded-lg flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-300">
+                            <span class="text-4xl swing">🥂</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 5: RSVP -->
+            <div class="slide overlay flex items-center justify-center">
+                <div class="max-w-2xl mx-auto px-4">
+                    <h2 class="dancing-script text-4xl font-bold text-center text-yellow-600 mb-12 bounce-in">Konfirmasi Kehadiran</h2>
+                    
+                    <div class="zoom-in card-glass rounded-2xl p-8 shadow-xl">
+                        <form class="space-y-6">
+                            <div class="slide-up">
+                                <label class="poppins block text-gray-700 font-semibold mb-2">Nama Lengkap</label>
+                                <input type="text" class="w-full px-4 py-3 border border-yellow-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500" placeholder="Masukkan nama Anda">
+                            </div>
+                            
+                            <div class="slide-up">
+                                <label class="poppins block text-gray-700 font-semibold mb-2">Konfirmasi Kehadiran</label>
+                                <select class="w-full px-4 py-3 border border-yellow-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500">
+                                    <option>Hadir</option>
+                                    <option>Tidak Hadir</option>
+                                </select>
+                            </div>
+                            
+                            <div class="slide-up">
+                                <label class="poppins block text-gray-700 font-semibold mb-2">Jumlah Tamu</label>
+                                <input type="number" min="1" max="5" class="w-full px-4 py-3 border border-yellow-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500" placeholder="1">
+                            </div>
+                            
+                            <div class="slide-up">
+                                <label class="poppins block text-gray-700 font-semibold mb-2">Ucapan & Doa</label>
+                                <textarea rows="4" class="w-full px-4 py-3 border border-yellow-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500" placeholder="Berikan ucapan dan doa terbaik untuk kami..."></textarea>
+                            </div>
+                            
+                            <button type="button" onclick="submitRSVP()" class="w-full bg-gradient-to-r from-yellow-400 to-yellow-600 text-white py-3 rounded-lg poppins font-semibold hover:from-yellow-500 hover:to-yellow-700 transition-all duration-300 transform hover:scale-105 bounce-in">
+                                Kirim Konfirmasi
+                            </button>
+                        </form>
+                        
+                        <div class="text-center mt-8 fade-in">
+                            <p class="poppins text-gray-600 mb-4">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada kami.</p>
+                            <p class="dancing-script text-2xl text-yellow-600 font-bold">Sarah & Ahmad</p>
+                            <div class="flex justify-center items-center mt-4">
+                                <span class="heart text-xl">♥</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    
+    <script>
+        let currentSlide = 0;
+        let totalSlides = 5;
+        let autoplayInterval;
+        let isAutoplay = true;
+        let slideDuration = 8000; // 8 seconds per slide
+        
+        function startSlideshow() {
+            const coverPage = document.getElementById('coverPage');
+            const slideshowContainer = document.getElementById('slideshowContainer');
+            
+            // Fade out cover page
+            coverPage.style.transition = 'opacity 0.8s ease-out';
+            coverPage.style.opacity = '0';
+            
+            setTimeout(() => {
+                coverPage.style.display = 'none';
+                slideshowContainer.classList.remove('hidden');
+                startAutoplay();
+            }, 800);
+        }
+        
+        function nextSlide() {
+            const slides = document.querySelectorAll('.slide');
+            slides[currentSlide].classList.remove('active');
+            slides[currentSlide].classList.add('prev');
+            
+            currentSlide = (currentSlide + 1) % totalSlides;
+            
+            setTimeout(() => {
+                slides.forEach((slide, index) => {
+                    slide.classList.remove('active', 'prev');
+                    if (index === currentSlide) {
+                        slide.classList.add('active');
+                    }
+                });
+                updateIndicators();
+            }, 50);
+        }
+        
+        function prevSlide() {
+            const slides = document.querySelectorAll('.slide');
+            slides[currentSlide].classList.remove('active');
+            
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'prev');
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                }
+            });
+            updateIndicators();
+        }
+        
+        function goToSlide(slideIndex) {
+            if (slideIndex === currentSlide) return;
+            
+            const slides = document.querySelectorAll('.slide');
+            slides[currentSlide].classList.remove('active');
+            
+            currentSlide = slideIndex;
+            
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'prev');
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                }
+            });
+            updateIndicators();
+        }
+        
+        function updateIndicators() {
+            const indicators = document.querySelectorAll('.slide-indicator');
+            indicators.forEach((indicator, index) => {
+                indicator.classList.toggle('active', index === currentSlide);
+            });
+        }
+        
+        function startAutoplay() {
+            if (autoplayInterval) clearInterval(autoplayInterval);
+            
+            let progress = 0;
+            const progressFill = document.getElementById('progressFill');
+            
+            autoplayInterval = setInterval(() => {
+                if (isAutoplay) {
+                    progress += 100 / (slideDuration / 100);
+                    progressFill.style.width = progress + '%';
+                    
+                    if (progress >= 100) {
+                        progress = 0;
+                        nextSlide();
+                    }
+                }
+            }, 100);
+        }
+        
+        function toggleAutoplay() {
+            isAutoplay = !isAutoplay;
+            const playPauseBtn = document.getElementById('playPauseBtn');
+            playPauseBtn.textContent = isAutoplay ? '⏸️' : '▶️';
+            
+            if (isAutoplay) {
+                startAutoplay();
+            } else {
+                document.getElementById('progressFill').style.width = '0%';
+            }
+        }
+        
+        function submitRSVP() {
+            alert('Terima kasih! Konfirmasi kehadiran Anda telah diterima. Kami sangat menantikan kehadiran Anda di hari bahagia kami.');
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowUp') {
+                prevSlide();
+            } else if (e.key === 'Escape') {
+                toggleAutoplay();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9769964580ed4e66',t:'MTc1NjQ0NDY5OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

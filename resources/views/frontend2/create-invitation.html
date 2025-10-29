@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buat Undangan - Mengundangmu</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="index.html">
+                <i class="fas fa-heart me-2"></i>Mengundangmu
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="dashboard.html">
+                    <i class="fas fa-arrow-left me-2"></i>Kembali ke Dashboard
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Create Invitation Form -->
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="dashboard-card p-4">
+                    <h2 class="fw-bold mb-4 text-center">Buat Undangan Baru</h2>
+                    
+                    <!-- Progress Steps -->
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="step-item active">
+                                <div class="step-number">1</div>
+                                <small>Pilih Tema</small>
+                            </div>
+                            <div class="step-line"></div>
+                            <div class="step-item">
+                                <div class="step-number">2</div>
+                                <small>Data Mempelai</small>
+                            </div>
+                            <div class="step-line"></div>
+                            <div class="step-item">
+                                <div class="step-number">3</div>
+                                <small>Detail Acara</small>
+                            </div>
+                            <div class="step-line"></div>
+                            <div class="step-item">
+                                <div class="step-number">4</div>
+                                <small>Galeri & Musik</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="createInvitationForm">
+                        <!-- Step 1: Choose Theme -->
+                        <div class="step-content active" id="step1">
+                            <h5 class="fw-bold mb-3">Pilih Tema Undangan</h5>
+                            <div class="row g-3" id="themeSelection">
+                                <!-- Themes will be loaded here -->
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Couple Data -->
+                        <div class="step-content" id="step2">
+                            <h5 class="fw-bold mb-3">Data Mempelai</h5>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Nama Mempelai Pria</label>
+                                    <input type="text" class="form-control" name="groomName" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Nama Mempelai Wanita</label>
+                                    <input type="text" class="form-control" name="brideName" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Nama Ayah Mempelai Pria</label>
+                                    <input type="text" class="form-control" name="groomFather">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Nama Ibu Mempelai Pria</label>
+                                    <input type="text" class="form-control" name="groomMother">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Nama Ayah Mempelai Wanita</label>
+                                    <input type="text" class="form-control" name="brideFather">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Nama Ibu Mempelai Wanita</label>
+                                    <input type="text" class="form-control" name="brideMother">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Event Details -->
+                        <div class="step-content" id="step3">
+                            <h5 class="fw-bold mb-3">Detail Acara</h5>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Tanggal Akad</label>
+                                    <input type="date" class="form-control" name="akadDate" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Waktu Akad</label>
+                                    <input type="time" class="form-control" name="akadTime" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Lokasi Akad</label>
+                                    <textarea class="form-control" name="akadLocation" rows="3" required></textarea>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Tanggal Resepsi</label>
+                                    <input type="date" class="form-control" name="receptionDate" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Waktu Resepsi</label>
+                                    <input type="time" class="form-control" name="receptionTime" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Lokasi Resepsi</label>
+                                    <textarea class="form-control" name="receptionLocation" rows="3" required></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Link Google Maps (Opsional)</label>
+                                    <input type="url" class="form-control" name="mapsLink" placeholder="https://maps.google.com/...">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Gallery & Music -->
+                        <div class="step-content" id="step4">
+                            <h5 class="fw-bold mb-3">Galeri & Musik</h5>
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label class="form-label">Upload Foto Galeri</label>
+                                    <input type="file" class="form-control" name="gallery" multiple accept="image/*">
+                                    <small class="text-muted">Maksimal 10 foto, ukuran masing-masing maksimal 2MB</small>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Musik Latar (Opsional)</label>
+                                    <input type="file" class="form-control" name="backgroundMusic" accept="audio/*">
+                                    <small class="text-muted">Format MP3, maksimal 5MB</small>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Slug Undangan</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">mengundangmu.com/</span>
+                                        <input type="text" class="form-control" name="slug" placeholder="nama-mempelai" required>
+                                    </div>
+                                    <small class="text-muted">Hanya huruf kecil, angka, dan tanda hubung (-)</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Navigation Buttons -->
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="button" class="btn btn-outline-secondary" id="prevBtn" style="display: none;">
+                                <i class="fas fa-arrow-left me-2"></i>Sebelumnya
+                            </button>
+                            <button type="button" class="btn btn-primary" id="nextBtn">
+                                Selanjutnya<i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                            <button type="submit" class="btn btn-success" id="submitBtn" style="display: none;">
+                                <i class="fas fa-save me-2"></i>Buat Undangan
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="create-invitation.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+
+.gradient-bg {
+    background: linear-gradient(135deg, #ffe1e6 0%, #e1f0ff 50%, #f0e1ff 100%);
+}
+
+.card-hover {
+    transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-item {
+    transition: all 0.3s ease;
+}
+
+.sidebar-item:hover {
+    background: linear-gradient(135deg, #ffe1e6 0%, #f0e1ff 100%);
+    transform: translateX(4px);
+}
+
+.sidebar-item.active {
+    background: linear-gradient(135deg, #ffb3c1 0%, #d1b3ff 100%);
+    color: white;
+}
+.card-hover {
+    transition: all 0.3s ease;
+}
+.card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+.modal {
+    backdrop-filter: blur(5px);
+}
+.animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+.step-active {
+    background: linear-gradient(135deg, #ffb3c1, #d1b3ff);
+    color: white;
+}
+.step-completed {
+    background: #10b981;
+    color: white;
+}
+.step-inactive {
+    background: #e5e7eb;
+    color: #6b7280;
+}
+.preview-card {
+    background: linear-gradient(135deg, #ffe1e6, #f0e1ff);
+    min-height: 500px;
+}
